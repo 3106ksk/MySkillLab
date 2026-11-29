@@ -1,0 +1,37 @@
+require "rails_helper"
+
+RSpec.describe "Insights", type: :request do
+  describe "GET /insights" do
+    it "ログインユーザーの気づきだけを表示する" do
+      user = create(:user)
+      other_user = create(:user)
+      study_record = create(:study_record, user: user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      other_study_record = create(:study_record, user: other_user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      create(:insight, study_record: study_record, kind: "went_well", body: "自分の気づき")
+      create(:insight, study_record: other_study_record, kind: "went_well", body: "他の人の気づき")
+      sign_in(user)
+
+      get insights_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("自分の気づき")
+      expect(response.body).not_to include("他の人の気づき")
+    end
+
+    it "気づきを新しい順に表示する" do
+      user = create(:user)
+      goal = create(:goal, user: user)
+      older_study_record = create(:study_record, user: user, goal: goal, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      newer_study_record = create(:study_record, user: user, goal: goal, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      create(:insight, study_record: older_study_record, kind: "went_well", body: "前に書いた気づき", created_at: 2.days.ago)
+      create(:insight, study_record: newer_study_record, kind: "went_well", body: "最近書いた気づき", created_at: 1.day.ago)
+      sign_in(user)
+
+      get insights_path
+
+      expect(response).to have_http_status(:ok)
+      bodies = response.body.scan(/最近書いた気づき|前に書いた気づき/)
+      expect(bodies).to eq([ "最近書いた気づき", "前に書いた気づき" ])
+    end
+  end
+end
