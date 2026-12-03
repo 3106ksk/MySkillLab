@@ -31,7 +31,8 @@ ja:
       logout: ログアウト
       nav_study: 学習する
       nav_goals: 目標
-      nav_learning_skills: 学習スキル
+      nav_insights: Tipsを作る
+      nav_learning_skills: Tips一覧
     footer:
       terms: 利用規約
       privacy: プライバシーポリシー
