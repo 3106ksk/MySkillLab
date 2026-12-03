@@ -91,5 +91,29 @@ RSpec.describe "Insights", type: :request do
       expect(response.body).to include("11/20")
       expect(response.body).not_to include("11/25")
     end
+
+    context "気づきが0件の時" do
+      let(:user) { create(:user) }
+
+      before do
+        study_record = create(:study_record, user: user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+        create(:insight, study_record: study_record, kind: "went_well", body: "よかったことの気づき")
+        sign_in(user)
+      end
+
+      it "専用メッセージを表示する" do
+        get insights_path(kind: "to_improve")
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("学習のあと、評価の画面で書いた気づきがここに並びます")
+      end
+
+      it "専用メッセージを表示しない" do
+        get insights_path(kind: "went_well")
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include("学習のあと、評価の画面で書いた気づきがここに並びます")
+      end
+    end
   end
 end
