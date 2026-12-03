@@ -417,6 +417,8 @@ ja:
       success: 学習スキルを登録しました
       danger: 同じ名前の学習スキルがすでにあります
   insights:
+    index:
+      empty: 学習のあと、評価の画面で書いた気づきがここに並びます
     tip_form:
       title: Tips を作る
       name: Tips の名前

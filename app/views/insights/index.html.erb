@@ -1,8 +1,12 @@
-<% @insights.each do |insight| %>
-  <p><%= l(insight.study_record.started_at, format: :record) %></p>
-  <p><%= insight.study_record.activity %></p>
-  <p><%= insight.body %></p>
-  <p><%= insight.kind %></p>
+<% if @insights.present? %>
+  <% @insights.each do |insight| %>
+    <p><%= l(insight.study_record.started_at, format: :record) %></p>
+    <p><%= insight.study_record.activity %></p>
+    <p><%= insight.body %></p>
+    <p><%= insight.kind %></p>
+  <% end %>
+<% else %>
+  <p class="empty-state"><%= t(".empty") %></p>
 <% end %>
 
 <%= render "insights/tip_form", learning_skill: @learning_skill %>
