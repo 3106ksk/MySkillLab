@@ -37,9 +37,14 @@ RSpec.describe "LearningSkills", type: :request do
       expect(flash[:success]).to eq(I18n.t("learning_skills.create.success"))
     end
 
-    it "同じスキル名の場合は登録せず422で一覧とエラー付きフォームを表示する" do
+    it "同じ名前の Tips がある場合は登録せず、422で気づきの一覧とエラー付きフォームを表示する" do
       user = create(:user)
       create(:learning_skill, user: user, name: "復習5分")
+      study_record = create(:study_record, user: user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      create(:insight, study_record: study_record, kind: "went_well", body: "よかったことの気づき")
+      create(:insight, study_record: study_record, kind: "to_improve", body: "次への改善点の気づき")
+      other_study_record = create(:study_record, user: create(:user), status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      create(:insight, study_record: other_study_record, kind: "went_well", body: "他の人の気づき")
       sign_in(user)
 
       before_count = user.learning_skills.count
@@ -49,9 +54,13 @@ RSpec.describe "LearningSkills", type: :request do
 
       expect(user.learning_skills.count).to eq(before_count)
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.parsed_body.css(".dex-tile-title").map(&:text)).to include("復習5分")
-      error = response.parsed_body.at_css("turbo-frame#skill-form .group-error")
-      expect(error&.text).to include("同じ名前の学習スキルがすでにあります")
+      expect(response.body).to include("よかったことの気づき")
+      expect(response.body).not_to include("次への改善点の気づき")
+      expect(response.body).not_to include("他の人の気づき")
+      error = response.parsed_body.at_css("#learning-skill-name-error")
+      expect(error&.text).to eq(I18n.t("insights.tip_form.name_errors.taken"))
+      name_input = response.parsed_body.at_css("input[name='learning_skill[name]']")
+      expect(name_input["value"]).to eq("復習5分")
     end
   end
 end
