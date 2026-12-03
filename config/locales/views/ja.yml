@@ -409,7 +409,11 @@ ja:
       title: Tips を作る
       heading: 気づき一覧
       tabs: 気づきの種類
+      destroy: 削除
+      destroy_confirm: この気づきを削除します。この操作は取り消せません。
       empty: 学習のあと、評価の画面で書いた気づきがここに並びます
+    destroy:
+      success: 気づきを削除しました
     tip_form:
       title: Tips を作る
       name: Tips の名前

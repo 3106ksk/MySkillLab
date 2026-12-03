@@ -4878,6 +4878,36 @@
     line-height: 1.6;
   }
 
+  .insight-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-1);
+  }
+
+  .insight-card-head .insight-card-meta {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .insight-card-destroy {
+    min-height: 28px;
+    border: 1px solid var(--color-error-600);
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 10px;
+    color: var(--color-error-600);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .insight-card-destroy:hover {
+    background: var(--color-error-tint);
+  }
+
   .insights-empty {
     margin: 0;
     padding: 40px var(--space-5);

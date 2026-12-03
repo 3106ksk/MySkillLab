@@ -37,7 +37,7 @@ Rails.application.routes.draw do
   end
 
   resources :learning_skills, only: [ :index, :create ]
-  resources :insights, only: [ :index ]
+  resources :insights, only: [ :index, :destroy ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 end
