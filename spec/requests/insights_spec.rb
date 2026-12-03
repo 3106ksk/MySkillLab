@@ -116,4 +116,33 @@ RSpec.describe "Insights", type: :request do
       end
     end
   end
+
+  describe "DELETE /insights/:id" do
+    it "自分の気づきを1つだけ削除し、削除した気づきのタブに戻って通知する" do
+      user = create(:user)
+      study_record = create(:study_record, user: user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      went_well = create(:insight, study_record: study_record, kind: "went_well", body: "よかったことの気づき")
+      to_improve = create(:insight, study_record: study_record, kind: "to_improve", body: "次への改善点の気づき")
+      sign_in(user)
+
+      delete insight_path(to_improve)
+
+      expect(user.insights).to contain_exactly(went_well)
+      expect(StudyRecord.exists?(study_record.id)).to be(true)
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(insights_path(kind: "to_improve"))
+      expect(flash[:success]).to eq(I18n.t("insights.destroy.success"))
+    end
+
+    it "他の人の気づきは削除せず、404を返す" do
+      other_study_record = create(:study_record, user: create(:user), status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+      other_insight = create(:insight, study_record: other_study_record, kind: "went_well", body: "他の人の気づき")
+      sign_in(create(:user))
+
+      delete insight_path(other_insight)
+
+      expect(response).to have_http_status(:not_found)
+      expect(Insight.exists?(other_insight.id)).to be(true)
+    end
+  end
 end
