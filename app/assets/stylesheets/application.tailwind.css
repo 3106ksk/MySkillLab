@@ -377,23 +377,11 @@
     padding: 0 28px;
   }
 
-  .skill-form {
-    display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-5);
-  }
-
-  .skill-form-actions {
-    display: flex;
-    justify-content: flex-end;
-  }
-
   @media (max-width: 767px) {
     .goal-form-card {
       padding: var(--space-5);
     }
 
-    .skill-form-actions .btn,
     .study-start-actions .btn {
       width: 100%;
     }
@@ -1563,6 +1551,7 @@
     font-weight: 900;
     letter-spacing: 0.08em;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .header > nav {
@@ -1594,6 +1583,7 @@
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .header-link:hover {
@@ -1638,6 +1628,7 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .header-login {
@@ -1651,14 +1642,27 @@
     text-decoration: none;
   }
 
-  @media (max-width: 767px) {
+  /* タブ4つとログアウトを1行に収める */
+  @media (max-width: 959px) {
     .header {
-      gap: var(--space-2);
+      gap: var(--space-3);
       padding-inline: var(--page-pad-mobile);
     }
 
+    .header-account {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header {
+      gap: var(--space-1);
+      padding-inline: var(--space-3);
+    }
+
     .header-brand {
-      font-size: 16px;
+      font-size: 13px;
+      letter-spacing: 0;
     }
 
     .header-link {
@@ -1669,12 +1673,9 @@
       font-size: 11px;
     }
 
-    .header-account {
-      display: none;
-    }
-
     .header-logout {
-      font-size: 12px;
+      padding-inline: var(--space-1);
+      font-size: 11px;
     }
   }
 
@@ -2895,11 +2896,6 @@
     min-width: 0;
   }
 
-  turbo-frame#skill-form {
-    display: block;
-    min-width: 0;
-  }
-
   .skill-dex-add,
   .skill-dex-add:hover {
     color: inherit;
@@ -2930,18 +2926,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-  }
-
-  #skill-form .skill-form-actions {
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  @media (max-width: 767px) {
-    #skill-form .skill-form-actions .btn {
-      width: auto;
-      flex: 1 1 96px;
-    }
   }
 
   .goal-dex-hero,
@@ -3273,8 +3257,7 @@
 
   @media (min-width: 1120px) {
     .goal-dex.has-selection,
-    .goal-dex.is-empty,
-    .dex.is-skill {
+    .goal-dex.is-empty {
       grid-template-columns: minmax(400px, 0.77fr) minmax(0, 1fr);
     }
 
@@ -3439,93 +3422,27 @@
   }
 
   /*
-   * 学習スキル一覧・登録（#381 SKILL-49）。白い面・角丸6px、タイルは左上に四角い電球のアイコンと名前。
+   * 学習スキル一覧（#381 SKILL-49）。白い面・角丸6px、タイルは左上に四角い電球のアイコンと名前。
    * 上の .dex-* は目標一覧・目標ごとの設定の画面とセレクタを共有しているので、学習スキル一覧の要素だけをここで上書きする
    * （目標ごとの設定の画面のタイルは別 issue）。
    */
-  /* 左の登録カード（とフォーム）を、一覧と同じ高さまで伸ばす */
-  .dex.is-skill {
-    align-items: stretch;
-  }
-
-  turbo-frame#skill-form > .skill-add-card,
-  turbo-frame#skill-form > .skill-form-card {
-    height: 100%;
-  }
-
-  .skill-add-card {
-    display: flex;
-    min-height: 300px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-3);
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: var(--space-5);
-    color: var(--color-ink-900);
-    text-align: center;
-    text-decoration: none;
-    transition: border-color 200ms;
-  }
-
-  .skill-add-card:hover,
-  .skill-add-card:focus-visible {
-    border-color: var(--color-green-600);
-    color: var(--color-ink-900);
-  }
-
-  .skill-illustration {
-    width: 56px;
-    height: 56px;
-    flex: none;
-    color: var(--color-ink-900);
-  }
-
-  /* 緑の差し色は1か所 */
-  .skill-illustration-accent {
-    stroke: var(--color-green-600);
-  }
-
-  .skill-add-title {
-    font-size: 17px;
-    font-weight: 800;
-  }
-
-  .skill-add-description {
-    color: #6c6e63;
-    font-size: 12px;
-  }
-
-  .skill-add-button {
-    display: inline-flex;
-    height: 36px;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    border: 1px solid var(--color-green-600);
-    border-radius: 6px;
-    padding: 0 var(--space-4);
-    color: var(--color-green-600);
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .skill-add-button svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
   .skill-list {
     border: 1px solid #c8cbc0;
     border-radius: 6px;
     background: #fff;
     padding: 20px var(--space-5) var(--space-5);
+  }
+
+  .skill-list-empty {
+    padding: 40px var(--space-5);
+    text-align: center;
+  }
+
+  .skill-list-empty .empty-state {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    color: var(--color-ink-600);
+    font-size: 14px;
   }
 
   .skill-list-header {
@@ -3538,8 +3455,7 @@
     padding-bottom: 10px;
   }
 
-  .skill-list-heading,
-  .skill-name-label {
+  .skill-list-heading {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -3552,7 +3468,6 @@
   }
 
   .skill-list-heading-icon,
-  .skill-name-icon,
   .skill-tile-icon {
     display: inline-flex;
     width: 26px;
@@ -3566,14 +3481,12 @@
     color: var(--color-ink-900);
   }
 
-  .skill-list-heading-icon svg,
-  .skill-name-icon svg {
+  .skill-list-heading-icon svg {
     width: 15px;
     height: 15px;
   }
 
-  .skill-list-count,
-  .skill-name-aux {
+  .skill-list-count {
     margin: 0;
     color: #6c6e63;
     font-size: 12px;
@@ -3638,85 +3551,6 @@
 
   .skill-list .dex-empty-tile > * {
     display: none;
-  }
-
-  /* 登録フォーム（左の登録カードと同じ場所で入れ替わる） */
-  .skill-form-card {
-    display: flex;
-    min-height: 300px;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: 22px var(--space-5) var(--space-5);
-  }
-
-  .skill-form-card .skill-illustration {
-    width: 40px;
-    height: 40px;
-    margin-bottom: var(--space-2);
-  }
-
-  .skill-form-title {
-    margin: 0 0 var(--space-4);
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .skill-form-card .skill-form {
-    gap: 0;
-    margin-top: 0;
-  }
-
-  .skill-name-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid #dcdfd2;
-    padding-bottom: 10px;
-  }
-
-  /* .field-control（あとに定義）の枠・角丸・地より優先する */
-  .field-control.skill-name-input {
-    min-height: 40px;
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: 0 12px;
-    font-size: 15px;
-  }
-
-  .field-control.skill-name-input:focus {
-    border: 2px solid var(--color-green-600);
-    outline: none;
-    padding: 0 11px;
-  }
-
-  .field-control.skill-name-input.has-error {
-    border: 2px solid var(--color-error-600);
-    padding: 0 11px;
-  }
-
-  .skill-name-error {
-    margin-top: var(--space-2);
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .skill-form-card .skill-form-actions {
-    gap: var(--space-3);
-    margin-top: 22px;
-    border-top: 1px solid #dcdfd2;
-    padding-top: 18px;
-  }
-
-  .skill-form-card .skill-form-actions .btn {
-    min-height: 46px;
-    border-radius: 6px;
-    padding: 0 28px;
   }
 
   /*
@@ -4953,6 +4787,183 @@
     .week-bd-row {
       grid-template-columns: minmax(0, 1fr) 44px 58px;
       gap: 6px;
+    }
+  }
+
+  /*
+   * 気づきの画面（#400）。左に気づきの一覧、右に Tips の登録フォーム。
+   */
+  .insights-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 33%, 360px);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  /* 主役の気づき一覧を淡い緑の面で囲み、右のフォームと区切る */
+  .insights-panel {
+    min-width: 0;
+    border-radius: 16px;
+    background: #e3eee6;
+    padding: var(--space-5);
+  }
+
+  .insights-heading {
+    margin: 0 0 var(--space-4);
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .insights-tabs {
+    display: inline-flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+    border-radius: 999px;
+    background: #d3e2d7;
+    padding: var(--space-1);
+  }
+
+  .insights-tab {
+    border-radius: 999px;
+    padding: 8px 18px;
+    color: var(--color-ink-600);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .insights-tab[aria-current="page"] {
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+
+  .insights-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .insight-card,
+  .insights-empty,
+  .tip-form-card {
+    border: var(--border-card);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .insight-card {
+    padding: 20px var(--space-5);
+  }
+
+  .insight-card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 var(--space-1);
+    color: var(--color-ink-600);
+    font-size: 12px;
+  }
+
+  .insight-card-date {
+    flex: none;
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .insight-card-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .insights-empty {
+    margin: 0;
+    padding: 40px var(--space-5);
+    color: var(--color-ink-600);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .tip-form-card {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    padding: var(--space-5);
+  }
+
+  .tip-form-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .tip-form-title svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-green-600);
+  }
+
+  .field-control.tip-name-input {
+    width: 100%;
+    min-height: 44px;
+    border: var(--border-card);
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .field-control.tip-name-input:focus {
+    border: 2px solid var(--color-green-600);
+    outline: none;
+    padding: 0 11px;
+  }
+
+  .field-control.tip-name-input.has-error {
+    border: 2px solid var(--color-error-600);
+    padding: 0 11px;
+  }
+
+  .tip-name-error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .btn.tip-form-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: var(--space-2);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .tip-form-all {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--color-ink-900);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 767px) {
+    .insights-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights-panel {
+      padding: var(--space-4);
+    }
+
+    .tip-form-card {
+      position: static;
     }
   }
 }
