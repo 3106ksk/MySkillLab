@@ -68,5 +68,28 @@ RSpec.describe "Insights", type: :request do
         expect(response.body).not_to include("次への改善点の気づき")
       end
     end
+
+    it "気づきごとに、学習した日付・学習内容・本文を表示する" do
+      user = create(:user)
+      study_record = create(
+        :study_record,
+        user: user,
+        status: :evaluated,
+        rank: :a,
+        actual_seconds: 20.minutes,
+        activity: "英単語を10個復習",
+        started_at: Time.zone.local(2026, 11, 20, 9, 0)
+      )
+      create(:insight, study_record: study_record, kind: "went_well", body: "朝は集中できた", created_at: Time.zone.local(2026, 11, 25, 9, 0))
+      sign_in(user)
+
+      get insights_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("朝は集中できた")
+      expect(response.body).to include("英単語を10個復習")
+      expect(response.body).to include("11/20")
+      expect(response.body).not_to include("11/25")
+    end
   end
 end
