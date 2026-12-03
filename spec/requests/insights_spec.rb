@@ -33,5 +33,40 @@ RSpec.describe "Insights", type: :request do
       bodies = response.body.scan(/最近書いた気づき|前に書いた気づき/)
       expect(bodies).to eq([ "最近書いた気づき", "前に書いた気づき" ])
     end
+
+    context "よかったこと・次への改善点を切り替えるとき" do
+      let(:user) { create(:user) }
+
+      before do
+        study_record = create(:study_record, user: user, status: :evaluated, rank: :a, actual_seconds: 20.minutes)
+        create(:insight, study_record: study_record, kind: "went_well", body: "よかったことの気づき")
+        create(:insight, study_record: study_record, kind: "to_improve", body: "次への改善点の気づき")
+        sign_in(user)
+      end
+
+      it "kind=went_well のとき、よかったことだけを表示する" do
+        get insights_path(kind: "went_well")
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("よかったことの気づき")
+        expect(response.body).not_to include("次への改善点の気づき")
+      end
+
+      it "kind=to_improve のとき、次への改善点だけを表示する" do
+        get insights_path(kind: "to_improve")
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("次への改善点の気づき")
+        expect(response.body).not_to include("よかったことの気づき")
+      end
+
+      it "kind が無いとき、よかったことだけを表示する" do
+        get insights_path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("よかったことの気づき")
+        expect(response.body).not_to include("次への改善点の気づき")
+      end
+    end
   end
 end
