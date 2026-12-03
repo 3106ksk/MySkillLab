@@ -13,8 +13,8 @@ class LearningSkillsController < ApplicationController
     if @learning_skill.save
       redirect_to insights_path, success: t(".success"), status: :see_other
     else
-      set_learning_skills
-      render :index, status: :unprocessable_content
+      @insights = current_user.insights.where(kind: "went_well").includes(:study_record).order(created_at: :desc)
+      render "insights/index", status: :unprocessable_content
     end
   rescue ActiveRecord::RecordNotUnique
     redirect_to learning_skills_path, danger: t(".danger"), status: :see_other
