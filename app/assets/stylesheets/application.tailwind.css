@@ -4955,4 +4955,181 @@
       gap: 6px;
     }
   }
+
+  /*
+   * 気づきの画面（#400）。左に気づきの一覧、右に Tips の登録フォーム。
+   */
+  .insights-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 33%, 360px);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  /* 主役の気づき一覧を淡い緑の面で囲み、右のフォームと区切る */
+  .insights-panel {
+    min-width: 0;
+    border-radius: 16px;
+    background: #e3eee6;
+    padding: var(--space-5);
+  }
+
+  .insights-heading {
+    margin: 0 0 var(--space-4);
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .insights-tabs {
+    display: inline-flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+    border-radius: 999px;
+    background: #d3e2d7;
+    padding: var(--space-1);
+  }
+
+  .insights-tab {
+    border-radius: 999px;
+    padding: 8px 18px;
+    color: var(--color-ink-600);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .insights-tab[aria-current="page"] {
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+
+  .insights-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .insight-card,
+  .insights-empty,
+  .tip-form-card {
+    border: var(--border-card);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .insight-card {
+    padding: 20px var(--space-5);
+  }
+
+  .insight-card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 var(--space-1);
+    color: var(--color-ink-600);
+    font-size: 12px;
+  }
+
+  .insight-card-date {
+    flex: none;
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .insight-card-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .insights-empty {
+    margin: 0;
+    padding: 40px var(--space-5);
+    color: var(--color-ink-600);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .tip-form-card {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    padding: var(--space-5);
+  }
+
+  .tip-form-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .tip-form-title svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-green-600);
+  }
+
+  .field-control.tip-name-input {
+    width: 100%;
+    min-height: 44px;
+    border: var(--border-card);
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .field-control.tip-name-input:focus {
+    border: 2px solid var(--color-green-600);
+    outline: none;
+    padding: 0 11px;
+  }
+
+  .field-control.tip-name-input.has-error {
+    border: 2px solid var(--color-error-600);
+    padding: 0 11px;
+  }
+
+  .tip-name-error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .btn.tip-form-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: var(--space-2);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .tip-form-all {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--color-ink-900);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 767px) {
+    .insights-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights-panel {
+      padding: var(--space-4);
+    }
+
+    .tip-form-card {
+      position: static;
+    }
+  }
 }

@@ -406,6 +406,9 @@ ja:
       danger: 同じ名前の Tips がすでにあります
   insights:
     index:
+      title: Tips を作る
+      heading: 気づき一覧
+      tabs: 気づきの種類
       empty: 学習のあと、評価の画面で書いた気づきがここに並びます
     tip_form:
       title: Tips を作る

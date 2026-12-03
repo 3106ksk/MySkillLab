@@ -1,12 +1,35 @@
-<% if @insights.present? %>
-  <% @insights.each do |insight| %>
-    <p><%= l(insight.study_record.started_at, format: :record) %></p>
-    <p><%= insight.study_record.activity %></p>
-    <p><%= insight.body %></p>
-    <p><%= insight.kind %></p>
-  <% end %>
-<% else %>
-  <p class="empty-state"><%= t(".empty") %></p>
-<% end %>
+<% content_for :title, t(".title") %>
+<% current_kind = params[:kind] || "went_well" %>
 
-<%= render "insights/tip_form", learning_skill: @learning_skill %>
+<div class="page-wide">
+  <div class="insights-layout">
+    <section class="insights-panel" aria-labelledby="insights-heading">
+      <h1 id="insights-heading" class="insights-heading"><%= t(".heading") %></h1>
+
+      <nav class="insights-tabs" aria-label="<%= t(".tabs") %>">
+        <% %w[went_well to_improve].each do |kind| %>
+          <%= link_to t("insight_tags.#{kind}"), insights_path(kind: kind),
+                class: "insights-tab", aria: { current: ("page" if current_kind == kind) } %>
+        <% end %>
+      </nav>
+
+      <% if @insights.present? %>
+        <ul class="insights-list">
+          <% @insights.each do |insight| %>
+            <li class="insight-card">
+              <p class="insight-card-meta">
+                <span class="insight-card-date"><%= l(insight.study_record.started_at, format: :record) %></span>
+                <span><%= insight.study_record.activity %></span>
+              </p>
+              <p class="insight-card-body"><%= insight.body %></p>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="empty-state insights-empty"><%= t(".empty") %></p>
+      <% end %>
+    </section>
+
+    <%= render "insights/tip_form", learning_skill: @learning_skill %>
+  </div>
+</div>
