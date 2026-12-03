@@ -62,5 +62,18 @@ RSpec.describe "LearningSkills", type: :request do
       name_input = response.parsed_body.at_css("input[name='learning_skill[name]']")
       expect(name_input["value"]).to eq("復習5分")
     end
+
+    it "同時送信でDBの一意制約に当たった場合は、気づきの画面に戻って同じ名前があることを通知する" do
+      user = create(:user)
+      sign_in(user)
+      allow_any_instance_of(LearningSkill).to receive(:save).and_raise(ActiveRecord::RecordNotUnique)
+
+      post learning_skills_path,
+           params: { learning_skill: { name: "復習5分" } }
+
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(insights_path)
+      expect(flash[:danger]).to eq(I18n.t("learning_skills.create.danger"))
+    end
   end
 end
