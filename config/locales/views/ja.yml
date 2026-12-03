@@ -414,7 +414,7 @@ ja:
       cancel: キャンセル
       submit: 登録する
     create:
-      success: 学習スキルを登録しました
+      success: Tips を登録しました
       danger: 同じ名前の学習スキルがすでにあります
   insights:
     index:

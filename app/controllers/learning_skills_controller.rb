@@ -11,7 +11,7 @@ class LearningSkillsController < ApplicationController
     @learning_skill = current_user.learning_skills.build(learning_skill_params)
 
     if @learning_skill.save
-      redirect_to learning_skills_path, success: t(".success"), status: :see_other
+      redirect_to insights_path, success: t(".success"), status: :see_other
     else
       set_learning_skills
       render :index, status: :unprocessable_content
