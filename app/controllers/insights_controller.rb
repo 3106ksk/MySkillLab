@@ -1,6 +1,6 @@
 class InsightsController < ApplicationController
   def index
-    @insights = current_user.insights.where(kind: insight_params[:kind] || "went_well").order(created_at: :desc)
+    @insights = current_user.insights.where(kind: insight_params[:kind] || "went_well").includes(:study_record).order(created_at: :desc)
   end
 
   private

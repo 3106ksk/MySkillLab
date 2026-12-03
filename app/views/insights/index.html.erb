@@ -1,4 +1,6 @@
 <% @insights.each do |insight| %>
+  <p><%= l(insight.study_record.started_at, format: :record) %></p>
+  <p><%= insight.study_record.activity %></p>
   <p><%= insight.body %></p>
   <p><%= insight.kind %></p>
 <% end %>
