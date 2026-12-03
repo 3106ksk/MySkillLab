@@ -19,7 +19,7 @@ RSpec.describe "LearningSkills", type: :request do
   end
 
   describe "POST /learning_skills" do
-    it "他ユーザーと同じ名前でもログインユーザーの学習スキルとして登録できる" do
+    it "他ユーザーと同じ名前でも登録でき、気づきの画面に戻って登録成功の通知を出す" do
       other_user = create(:user)
       create(:learning_skill, user: other_user, name: "復習5分")
       user = create(:user)
@@ -33,12 +33,8 @@ RSpec.describe "LearningSkills", type: :request do
       expect(user.learning_skills.count).to eq(before_count + 1)
       expect(user.learning_skills.last.name).to eq("復習5分")
       expect(response).to have_http_status(:see_other)
-      expect(response).to redirect_to(learning_skills_path)
-      expect(flash[:success]).to eq("学習スキルを登録しました")
-
-      follow_redirect!
-
-      expect(response.body).to include("復習5分")
+      expect(response).to redirect_to(insights_path)
+      expect(flash[:success]).to eq(I18n.t("learning_skills.create.success"))
     end
 
     it "同じスキル名の場合は登録せず422で一覧とエラー付きフォームを表示する" do
