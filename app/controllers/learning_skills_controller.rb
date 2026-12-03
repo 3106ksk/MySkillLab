@@ -3,10 +3,6 @@ class LearningSkillsController < ApplicationController
     set_learning_skills
   end
 
-  def new
-    @learning_skill = current_user.learning_skills.build
-  end
-
   def create
     @learning_skill = current_user.learning_skills.build(learning_skill_params)
 
