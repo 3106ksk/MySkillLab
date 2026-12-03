@@ -1,7 +1,7 @@
 <% content_for :title, t(".title") %>
 
 <div class="page-wide dex-page">
-  <div class="dex is-skill">
+  <div class="dex">
     <section class="dex-list skill-list" aria-labelledby="learning-skills-heading">
       <div class="skill-list-header">
         <h2 id="learning-skills-heading" class="skill-list-heading">
@@ -14,8 +14,10 @@
       <% if @learning_skills.present? %>
         <%= render "learning_skills/tiles", learning_skills: @learning_skills %>
       <% else %>
-        <p class="empty-state"><%= t(".empty") %></p>
-        <%= link_to t(".new_tip"), insights_path %>
+        <div class="skill-list-empty">
+          <p class="empty-state"><%= t(".empty") %></p>
+          <%= link_to t(".new_tip"), insights_path %>
+        </div>
       <% end %>
     </section>
   </div>

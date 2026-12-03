@@ -1563,6 +1563,7 @@
     font-weight: 900;
     letter-spacing: 0.08em;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .header > nav {
@@ -1594,6 +1595,7 @@
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .header-link:hover {
@@ -1638,6 +1640,7 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .header-login {
@@ -1651,14 +1654,27 @@
     text-decoration: none;
   }
 
-  @media (max-width: 767px) {
+  /* タブ4つとログアウトを1行に収める */
+  @media (max-width: 959px) {
     .header {
-      gap: var(--space-2);
+      gap: var(--space-3);
       padding-inline: var(--page-pad-mobile);
     }
 
+    .header-account {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header {
+      gap: var(--space-1);
+      padding-inline: var(--space-3);
+    }
+
     .header-brand {
-      font-size: 16px;
+      font-size: 13px;
+      letter-spacing: 0;
     }
 
     .header-link {
@@ -1669,12 +1685,9 @@
       font-size: 11px;
     }
 
-    .header-account {
-      display: none;
-    }
-
     .header-logout {
-      font-size: 12px;
+      padding-inline: var(--space-1);
+      font-size: 11px;
     }
   }
 
@@ -3273,8 +3286,7 @@
 
   @media (min-width: 1120px) {
     .goal-dex.has-selection,
-    .goal-dex.is-empty,
-    .dex.is-skill {
+    .goal-dex.is-empty {
       grid-template-columns: minmax(400px, 0.77fr) minmax(0, 1fr);
     }
 
@@ -3443,11 +3455,6 @@
    * 上の .dex-* は目標一覧・目標ごとの設定の画面とセレクタを共有しているので、学習スキル一覧の要素だけをここで上書きする
    * （目標ごとの設定の画面のタイルは別 issue）。
    */
-  /* 左の登録カード（とフォーム）を、一覧と同じ高さまで伸ばす */
-  .dex.is-skill {
-    align-items: stretch;
-  }
-
   turbo-frame#skill-form > .skill-add-card,
   turbo-frame#skill-form > .skill-form-card {
     height: 100%;
@@ -3526,6 +3533,18 @@
     border-radius: 6px;
     background: #fff;
     padding: 20px var(--space-5) var(--space-5);
+  }
+
+  .skill-list-empty {
+    padding: 40px var(--space-5);
+    text-align: center;
+  }
+
+  .skill-list-empty .empty-state {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    color: var(--color-ink-600);
+    font-size: 14px;
   }
 
   .skill-list-header {
