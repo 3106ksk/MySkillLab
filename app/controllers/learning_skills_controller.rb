@@ -17,7 +17,7 @@ class LearningSkillsController < ApplicationController
       render "insights/index", status: :unprocessable_content
     end
   rescue ActiveRecord::RecordNotUnique
-    redirect_to learning_skills_path, danger: t(".danger"), status: :see_other
+    redirect_to insights_path, danger: t(".danger"), status: :see_other
   end
 
   private

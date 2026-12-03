@@ -415,7 +415,7 @@ ja:
       submit: 登録する
     create:
       success: Tips を登録しました
-      danger: 同じ名前の学習スキルがすでにあります
+      danger: 同じ名前の Tips がすでにあります
   insights:
     index:
       empty: 学習のあと、評価の画面で書いた気づきがここに並びます
