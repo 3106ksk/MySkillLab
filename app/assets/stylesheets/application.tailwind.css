@@ -377,23 +377,11 @@
     padding: 0 28px;
   }
 
-  .skill-form {
-    display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-5);
-  }
-
-  .skill-form-actions {
-    display: flex;
-    justify-content: flex-end;
-  }
-
   @media (max-width: 767px) {
     .goal-form-card {
       padding: var(--space-5);
     }
 
-    .skill-form-actions .btn,
     .study-start-actions .btn {
       width: 100%;
     }
@@ -2908,11 +2896,6 @@
     min-width: 0;
   }
 
-  turbo-frame#skill-form {
-    display: block;
-    min-width: 0;
-  }
-
   .skill-dex-add,
   .skill-dex-add:hover {
     color: inherit;
@@ -2943,18 +2926,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-  }
-
-  #skill-form .skill-form-actions {
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  @media (max-width: 767px) {
-    #skill-form .skill-form-actions .btn {
-      width: auto;
-      flex: 1 1 96px;
-    }
   }
 
   .goal-dex-hero,
@@ -3451,83 +3422,10 @@
   }
 
   /*
-   * 学習スキル一覧・登録（#381 SKILL-49）。白い面・角丸6px、タイルは左上に四角い電球のアイコンと名前。
+   * 学習スキル一覧（#381 SKILL-49）。白い面・角丸6px、タイルは左上に四角い電球のアイコンと名前。
    * 上の .dex-* は目標一覧・目標ごとの設定の画面とセレクタを共有しているので、学習スキル一覧の要素だけをここで上書きする
    * （目標ごとの設定の画面のタイルは別 issue）。
    */
-  turbo-frame#skill-form > .skill-add-card,
-  turbo-frame#skill-form > .skill-form-card {
-    height: 100%;
-  }
-
-  .skill-add-card {
-    display: flex;
-    min-height: 300px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-3);
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: var(--space-5);
-    color: var(--color-ink-900);
-    text-align: center;
-    text-decoration: none;
-    transition: border-color 200ms;
-  }
-
-  .skill-add-card:hover,
-  .skill-add-card:focus-visible {
-    border-color: var(--color-green-600);
-    color: var(--color-ink-900);
-  }
-
-  .skill-illustration {
-    width: 56px;
-    height: 56px;
-    flex: none;
-    color: var(--color-ink-900);
-  }
-
-  /* 緑の差し色は1か所 */
-  .skill-illustration-accent {
-    stroke: var(--color-green-600);
-  }
-
-  .skill-add-title {
-    font-size: 17px;
-    font-weight: 800;
-  }
-
-  .skill-add-description {
-    color: #6c6e63;
-    font-size: 12px;
-  }
-
-  .skill-add-button {
-    display: inline-flex;
-    height: 36px;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    border: 1px solid var(--color-green-600);
-    border-radius: 6px;
-    padding: 0 var(--space-4);
-    color: var(--color-green-600);
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .skill-add-button svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
   .skill-list {
     border: 1px solid #c8cbc0;
     border-radius: 6px;
@@ -3557,8 +3455,7 @@
     padding-bottom: 10px;
   }
 
-  .skill-list-heading,
-  .skill-name-label {
+  .skill-list-heading {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -3571,7 +3468,6 @@
   }
 
   .skill-list-heading-icon,
-  .skill-name-icon,
   .skill-tile-icon {
     display: inline-flex;
     width: 26px;
@@ -3585,14 +3481,12 @@
     color: var(--color-ink-900);
   }
 
-  .skill-list-heading-icon svg,
-  .skill-name-icon svg {
+  .skill-list-heading-icon svg {
     width: 15px;
     height: 15px;
   }
 
-  .skill-list-count,
-  .skill-name-aux {
+  .skill-list-count {
     margin: 0;
     color: #6c6e63;
     font-size: 12px;
@@ -3657,85 +3551,6 @@
 
   .skill-list .dex-empty-tile > * {
     display: none;
-  }
-
-  /* 登録フォーム（左の登録カードと同じ場所で入れ替わる） */
-  .skill-form-card {
-    display: flex;
-    min-height: 300px;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: 22px var(--space-5) var(--space-5);
-  }
-
-  .skill-form-card .skill-illustration {
-    width: 40px;
-    height: 40px;
-    margin-bottom: var(--space-2);
-  }
-
-  .skill-form-title {
-    margin: 0 0 var(--space-4);
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .skill-form-card .skill-form {
-    gap: 0;
-    margin-top: 0;
-  }
-
-  .skill-name-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid #dcdfd2;
-    padding-bottom: 10px;
-  }
-
-  /* .field-control（あとに定義）の枠・角丸・地より優先する */
-  .field-control.skill-name-input {
-    min-height: 40px;
-    border: 1px solid #c8cbc0;
-    border-radius: 6px;
-    background: #fff;
-    padding: 0 12px;
-    font-size: 15px;
-  }
-
-  .field-control.skill-name-input:focus {
-    border: 2px solid var(--color-green-600);
-    outline: none;
-    padding: 0 11px;
-  }
-
-  .field-control.skill-name-input.has-error {
-    border: 2px solid var(--color-error-600);
-    padding: 0 11px;
-  }
-
-  .skill-name-error {
-    margin-top: var(--space-2);
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .skill-form-card .skill-form-actions {
-    gap: var(--space-3);
-    margin-top: 22px;
-    border-top: 1px solid #dcdfd2;
-    padding-top: 18px;
-  }
-
-  .skill-form-card .skill-form-actions .btn {
-    min-height: 46px;
-    border-radius: 6px;
-    padding: 0 28px;
   }
 
   /*
