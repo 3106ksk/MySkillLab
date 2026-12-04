@@ -214,27 +214,27 @@ ja:
       set_goal: 目標を設定する
       list_title: 目標一覧
       list_description: これまでの目標を確認する
-      skills_title: この目標で使う学習スキル
-      skills_description: スキルの使用を設定する
-      skills_unavailable: 目標を設定すると、使う学習スキルを選べます
-      reflections_title: スキルの振り返り
-      reflections_description: 1週間ごとに、使った学習スキルを振り返る
-      reflections_unavailable: 目標を決めると、スキルの振り返りを始められます
+      skills_title: この目標で使う Tips
+      skills_description: 使う Tips を設定する
+      skills_unavailable: 目標を設定すると、使う Tips を選べます
+      reflections_title: 週の振り返り
+      reflections_description: 1週間ごとに、使った Tips を振り返る
+      reflections_unavailable: 目標を決めると、週の振り返りを始められます
   weekly_reflections:
     flow:
       choose: 選ぶ
-      choose_note: 学習スキルと期待する変化
+      choose_note: Tips と期待する変化
       use: 1週間、使う
       use_note: いつもの学習で
       reflect: 週末に、振り返る
       reflect_note: 感じられたかを答える
     index:
-      title: スキルの振り返り
+      title: 週の振り返り
       review: 振り返る
       current_week_empty: まだ決めていません
       decide: 決める
       week_suffix: の週
-      skill_label: 今週の学習スキル
+      skill_label: 今週の Tips
       expectation_label: 期待する変化
       note_label: 具体的に
       past_weeks_heading: これまでの週
@@ -244,11 +244,11 @@ ja:
       not_reflected_completed: 振り返っていない
       completed_goal: 完了した目標
     new:
-      title: 今週の学習スキルと期待する変化を決める
-      heading: この1週間に試す学習スキルを決めます
-      skill_question: 今週、どの学習スキルを試しますか？
+      title: 今週の Tips と期待する変化を決める
+      heading: この1週間に試す Tips を決めます
+      skill_question: 今週、どの Tips を試しますか？
       choose_one: "%{count}つから1つ選ぶ"
-      skill_settings_link: この目標で使う学習スキルを選ぶ →
+      skill_settings_link: この目標で使う Tips を選ぶ →
       skills_empty: まだありません
       expectation_question: どう変わってほしいですか？
       note_label: 具体的には？
@@ -257,8 +257,8 @@ ja:
       submit: 決める
       danger: この目標は既に完了しています
     show:
-      title: スキルの振り返り
-      skill_label: 今週の学習スキル
+      title: 週の振り返り
+      skill_label: 今週の Tips
       expectation_label: 期待する変化
       note_label: 具体的に
       study_heading: この週の記録
@@ -266,15 +266,15 @@ ja:
       current_week: 今週
       no_previous_week: この目標は今週から始めました
       scope_all: 学習全体
-      scope_skill: このスキル
+      scope_skill: この Tips
       study_count_label: 学習回数
       study_days_label: 学習した日
       selected_count_label: 選んだ回
       unit_times: 回
       unit_days: 日
-      breakdown_heading: このスキルを選んだ回のうち
+      breakdown_heading: この Tips を選んだ回のうち
       focus_heading: 集中
-      challenge_heading: チャレンジ
+      challenge_heading: 結果
       relevant: 期待する変化に関係
       choose_one: "%{count}つから1つ選ぶ"
       feeling_question: "『%{expectation}』という変化は、今週感じられましたか？"
@@ -290,25 +290,25 @@ ja:
       danger: この目標は既に完了しています
   reviews:
     show:
-      title: スキルの振り返り
+      title: 週の振り返り
       expectation_label: 期待する変化
       previous_week: 前週
       current_week: 今週
       trends_heading: 記録から見つかった傾向
       count_heading: 使った回数
-      list_button: スキルの振り返りへ
+      list_button: 週の振り返りへ
       verdicts:
         changed: 記録に違いが見られます
         unchanged: 大きな違いは見られません
         too_few: 記録が少ないため比べていません
         no_previous: 前週がないため比べていません
-        no_selection: 今週はこのスキルの記録がありません
+        no_selection: 今週はこの Tips の記録がありません
         in_progress: 週が終わってから比べます
       trend_labels:
         study_count: 学習回数
         study_days: 学習した日
         focus: 集中
-        challenge: チャレンジ
+        challenge: 結果
         study_count_and_days: 学習回数・日数
       trends:
         study_count:
@@ -323,7 +323,7 @@ ja:
           changed: "「%{skill}」を選んだ回の「%{option}」は、前週%{previous_total}回中%{previous_count}回、今週%{current_total}回中%{current_count}回でした。"
           unchanged: "「%{skill}」を選んだ回の%{kind}は、前週（%{previous_total}回）と今週（%{current_total}回）で大きな違いはありませんでした。"
           too_few: "「%{skill}」を選んだ回は、前週%{previous_total}回、今週%{current_total}回でした。どちらの週も3回以上あるときに、前週と比べます。"
-          no_selection: "%{kind}の様子は、この学習スキルを選んだ回があるときに前週と比べます。"
+          no_selection: "%{kind}の様子は、この Tips を選んだ回があるときに前週と比べます。"
       continuation:
         selected: "「%{skill}」を今週は%{count}回選びました。"
         not_selected: "今週は「%{skill}」を選んだ学習はありませんでした。"
@@ -332,18 +332,18 @@ ja:
       danger: 完了した目標では変更できません
   goal_skill_settings:
     create:
-      danger: 完了した目標の学習スキルは変更できません
-      too_many_skills: 設定できる学習スキルは3件までです
+      danger: 完了した目標の Tips は変更できません
+      too_many_skills: 設定できる Tips は3件までです
     destroy:
-      danger: 完了した目標の学習スキルは変更できません
+      danger: 完了した目標の Tips は変更できません
     index:
-      title: "%{goal_name} の学習スキル"
+      title: "%{goal_name} の Tips"
       back: ← 目標
-      eyebrow: 学習スキル一覧
-      selected_skills: 学習開始で選べるスキル
+      eyebrow: Tips一覧
+      selected_skills: 学習開始で選べる Tips
       limit_note: 3件まで設定できます
-      new_skill: 学習スキルを登録する
-      danger: 完了した目標の学習スキルは変更できません
+      new_skill: Tipsを作る
+      danger: 完了した目標の Tips は変更できません
   goals:
     index:
       title: 取り組んできた目標
@@ -366,8 +366,8 @@ ja:
       destroy_confirm: "「%{name}」と、紐づく学習記録%{count}件を削除します。この操作は取り消せません。"
       destroy_confirm_without_records: "「%{name}」を削除します。この操作は取り消せません。"
       new_goal: 次の目標を設定する
-      reflections_title: スキルの振り返り
-      reflections_description: 1週間ごとに、使った学習スキルを振り返る
+      reflections_title: 週の振り返り
+      reflections_description: 1週間ごとに、使った Tips を振り返る
     edit:
       title: 目標を編集する
       submit: 更新する
@@ -396,17 +396,17 @@ ja:
       view_active_goal: 進行中の目標を見る →
   learning_skills:
     index:
-      title: 学習スキル
+      title: Tips一覧
       eyebrow: 登録済み
       count: "%{count}件"
       empty: まだ Tips がありません
-      new_tip: Tips を作る →
+      new_tip: Tipsを作る →
     create:
       success: Tips を登録しました
       danger: 同じ名前の Tips がすでにあります
   insights:
     index:
-      title: Tips を作る
+      title: Tipsを作る
       heading: 気づき一覧
       tabs: 気づきの種類
       destroy: 削除
@@ -415,7 +415,7 @@ ja:
     destroy:
       success: 気づきを削除しました
     tip_form:
-      title: Tips を作る
+      title: Tipsを作る
       name: Tips の名前
       name_placeholder: 例：問題を解く前に制限時間を決める
       name_errors:
@@ -493,17 +493,17 @@ ja:
       minutes_label: 時間
       minutes_aux: "%{count}つから1つ"
       activity_aux: 必須・100文字まで
-      skill_label: 今回使う学習スキル
+      skill_label: 今回使う Tips
       skill_aux: 任意・1つ
-      skill_none: スキルを使用しない
-      skill_settings_link: この目標で使う学習スキルを選べます
-      skill_not_found: 選んだ学習スキルが見つかりません。もう一度選び直してください。
-      skill_check_link: 学習スキルを確かめる →
+      skill_none: Tips を使わない
+      skill_settings_link: この目標で使う Tips を選べます
+      skill_not_found: 選んだ Tips が見つかりません。もう一度選び直してください。
+      skill_check_link: Tips を確かめる →
   evaluations:
     new:
       done: 学習を終えました
       planned_minutes: 予定時間
-      learning_skill: 学習スキル
+      learning_skill: Tips
       question: 今回の学習は、どのような時間でしたか。
       choose_one: "%{count}つから1つ"
       insight:
