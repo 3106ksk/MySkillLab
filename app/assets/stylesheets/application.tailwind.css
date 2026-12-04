@@ -1546,12 +1546,20 @@
   .header-brand {
     display: flex;
     align-items: center;
+    gap: 10px;
     color: var(--color-ink-900);
     font-size: 20px;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  /* #407 ブランド名の左にアイコン C-1a を置く（ログイン前後で共通） */
+  .header-brand-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
   }
 
   .header > nav {
@@ -1661,8 +1669,26 @@
     }
 
     .header-brand {
+      gap: 6px;
       font-size: 13px;
       letter-spacing: 0;
+    }
+
+    .header-brand-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* #407 未ログイン：「ログイン」と「アカウント作成」を 390px の1行に収める */
+    .header-login {
+      padding-inline: var(--space-2);
+      font-size: 13px;
+    }
+
+    .header-list > li > .btn {
+      min-height: 36px;
+      padding: 0 var(--space-3);
+      font-size: 13px;
     }
 
     .header-link {

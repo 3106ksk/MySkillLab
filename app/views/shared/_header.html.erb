@@ -1,6 +1,9 @@
 <header class="header">
   <% if user_signed_in? %>
-    <%= link_to t(".brand"), new_study_record_path, class: "header-brand" %>
+    <%= link_to new_study_record_path, class: "header-brand" do %>
+      <%= tag.img src: "/icon.svg?v=3", alt: "", width: 32, height: 32, class: "header-brand-icon" %>
+      <%= t(".brand") %>
+    <% end %>
 
     <nav aria-label="メインメニュー">
       <ul class="header-list">
@@ -36,12 +39,15 @@
       <%= button_to t(".logout"), destroy_user_session_path, method: :delete, class: "header-logout" %>
     </div>
   <% else %>
-    <%= link_to t(".brand"), root_path, class: "header-brand" %>
+    <%= link_to root_path, class: "header-brand" do %>
+      <%= tag.img src: "/icon.svg?v=3", alt: "", width: 32, height: 32, class: "header-brand-icon" %>
+      <%= t(".brand") %>
+    <% end %>
 
     <nav aria-label="アカウント">
       <ul class="header-list">
         <li><%= link_to t(".login"), new_user_session_path, class: "header-login" %></li>
-        <li><%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-secondary" %></li>
+        <li><%= link_to t(".sign_up"), new_user_registration_path, class: "btn #{current_page?(root_path) ? 'btn-primary' : 'btn-secondary'}" %></li>
       </ul>
     </nav>
   <% end %>
