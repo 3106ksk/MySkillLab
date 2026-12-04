@@ -115,7 +115,7 @@ RSpec.describe "StudyRecords", type: :request do
 
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
-            assert_select "p", text: "選んだ学習スキルが見つかりません。もう一度選び直してください。"
+            assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
             assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
           end
         end
@@ -137,7 +137,7 @@ RSpec.describe "StudyRecords", type: :request do
 
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
-            assert_select "p", text: "選んだ学習スキルが見つかりません。もう一度選び直してください。"
+            assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
             assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
           end
         end
@@ -158,7 +158,7 @@ RSpec.describe "StudyRecords", type: :request do
 
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
-            assert_select "p", text: "選んだ学習スキルが見つかりません。もう一度選び直してください。"
+            assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
             assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
           end
         end
@@ -197,7 +197,7 @@ RSpec.describe "StudyRecords", type: :request do
           }.not_to change(StudyRecord, :count)
 
           expect(response).to have_http_status(:unprocessable_content)
-          expect(response.body).not_to include("選んだ学習スキルが見つかりません。")
+          expect(response.body).not_to include("選んだ Tips が見つかりません。")
         end
 
         it "今の目標に設定した学習スキルを表示する" do
@@ -287,7 +287,7 @@ RSpec.describe "StudyRecords", type: :request do
 
         get new_study_record_path
 
-        expect(response.body).to include("この目標で使う学習スキルを選べます", goal_skill_settings_path(goal))
+        expect(response.body).to include("この目標で使う Tips を選べます", goal_skill_settings_path(goal))
         assert_select "input[name='study_record[learning_skill_id]']", count: 0
       end
 
@@ -297,7 +297,7 @@ RSpec.describe "StudyRecords", type: :request do
         get new_study_record_path
 
         expect(response).to have_http_status(:ok)
-        expect(response.body).not_to include("完了した目標のスキル", "この目標で使う学習スキルを選べます")
+        expect(response.body).not_to include("完了した目標のスキル", "この目標で使う Tips を選べます")
         assert_select "input[name='study_record[learning_skill_id]']", count: 0
       end
 

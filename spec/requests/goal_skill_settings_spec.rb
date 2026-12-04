@@ -30,7 +30,7 @@ RSpec.describe "Goal skill settings", type: :request do
 
         expect(response).to have_http_status(:see_other)
         expect(response).to redirect_to(goal_path(goal))
-        expect(flash[:danger]).to eq("完了した目標の学習スキルは変更できません")
+        expect(flash[:danger]).to eq("完了した目標の Tips は変更できません")
       end
     end
   end
@@ -99,7 +99,7 @@ RSpec.describe "Goal skill settings", type: :request do
 
         expect(response).to have_http_status(:see_other)
         expect(response).to redirect_to(goal_path(completed_goal))
-        expect(flash[:danger]).to eq("完了した目標の学習スキルは変更できません")
+        expect(flash[:danger]).to eq("完了した目標の Tips は変更できません")
       end
     end
 
@@ -113,7 +113,7 @@ RSpec.describe "Goal skill settings", type: :request do
 
         expect(response).to have_http_status(:see_other)
         expect(response).to redirect_to(goal_skill_settings_path(goal))
-        expect(flash[:danger]).to eq("設定できる学習スキルは3件までです")
+        expect(flash[:danger]).to eq("設定できる Tips は3件までです")
       end
     end
 
@@ -200,7 +200,7 @@ RSpec.describe "Goal skill settings", type: :request do
 
         expect(response).to have_http_status(:see_other)
         expect(response).to redirect_to(goal_path(completed_goal))
-        expect(flash[:danger]).to eq("完了した目標の学習スキルは変更できません")
+        expect(flash[:danger]).to eq("完了した目標の Tips は変更できません")
       end
     end
   end

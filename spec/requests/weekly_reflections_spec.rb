@@ -319,7 +319,7 @@ RSpec.describe "Weekly reflections", type: :request do
         expect(skill_fieldset).to be_present
         errors = skill_fieldset.css(".group-error")
         expect(errors.size).to eq(1)
-        expect(errors.first.text.strip).to eq("今週の学習スキルを選んでください")
+        expect(errors.first.text.strip).to eq("今週の Tips を選んでください")
       end
     end
 

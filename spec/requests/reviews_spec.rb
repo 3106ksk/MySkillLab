@@ -211,7 +211,7 @@ RSpec.describe "Reviews", type: :request do
         expect(response.body).to include("使った回数")
         expect(response.body).not_to include("きづきの比較")
         expect(response.body).not_to include("続けてきたこと")
-        expect(response.body).to include("スキルの振り返りへ")
+        expect(response.body).to include("週の振り返りへ")
         expect(response.body).to include(goal_weekly_reflections_path(goal))
         expect(response.body).not_to include("次の週を決める")
         expect(response.body).not_to include("見る・直す")
@@ -226,7 +226,7 @@ RSpec.describe "Reviews", type: :request do
         get goal_weekly_reflection_review_path(goal, weekly_reflection)
 
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include("スキルの振り返りへ")
+        expect(response.body).to include("週の振り返りへ")
       end
     end
   end
