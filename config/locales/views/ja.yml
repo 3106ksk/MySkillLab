@@ -134,25 +134,25 @@ ja:
               - text: 前の週と比べた傾向を受け取る
                 note: 学習した日・集中・結果
       trend:
-        title: 見たい変化に合わせて、傾向が一言で届く。
-        body: 期待する変化を選ぶと、前の週との違いが、このように見つかります。他人との比較も、連続日数の強制もありません。
+        title: 試した Tips が自分に効果があるか、学習の記録から確認できる。
+        body: Tips を使って良くしたい点（始めやすさ・集中・決めた内容への取り組み）を選ぶと、それに合わせて前週と今週の記録の違いが返ってくる。他人との比較も、連続日数の強制もない。
         previous: 前週
         current: 今週
         items:
           - label: 始めやすく、続けやすくしたい
-            phrase: 学習した日が、増えました。
+            phrase: 学習した日に、違いが見られます。
             previous: 2日
             current: 5日
             previous_width: 40
             current_width: 100
           - label: 集中して取り組みたい
-            phrase: 集中できた回が、増えました。
+            phrase: 「いつも以上に集中できた」回に、違いが見られます。
             previous: 3回中1回
             current: 3回中3回
             previous_width: 33
             current_width: 100
           - label: 決めた内容に取り組みたい
-            phrase: 決めた内容を超えて進めた回が、増えました。
+            phrase: 「決めた内容を超えて進められた」回に、違いが見られます。
             previous: 3回中0回
             current: 3回中2回
             previous_width: 3

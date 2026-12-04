@@ -145,11 +145,16 @@
   <h2 id="trend-title" class="lp-section-title"><%= t('.trend.title') %></h2>
   <p class="lp-feature-body"><%= t('.trend.body') %></p>
 
-  <ul class="lp-card-grid lp-trend-grid">
+  <ul class="lp-trend-list">
     <% t('.trend.items').each do |item| %>
-      <li class="lp-card">
-        <span class="lp-label"><%= item[:label] %></span>
-        <p class="lp-trend-phrase"><%= item[:phrase] %></p>
+      <li class="lp-trend-card">
+        <div class="lp-trend-main">
+          <p class="lp-trend-head">
+            <%= render "shared/bulb_icon", css_class: "lp-trend-bulb" %>
+            <span><%= item[:label] %></span>
+          </p>
+          <p class="lp-trend-phrase"><%= item[:phrase] %></p>
+        </div>
         <dl class="lp-trend-bars">
           <div class="lp-trend-bar">
             <dt><%= t('.trend.previous') %> <%= item[:previous] %></dt>
