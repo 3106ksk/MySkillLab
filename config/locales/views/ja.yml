@@ -25,7 +25,7 @@ ja:
       password_confirmation: パスワード（確認）
   shared:
     header:
-      brand: MySkillLab
+      brand: マイ取説ラボ
       login: ログイン
       sign_up: アカウント作成
       logout: ログアウト
@@ -36,7 +36,7 @@ ja:
     footer:
       terms: 利用規約
       privacy: プライバシーポリシー
-      signature: © 2026 MySkillLab
+      signature: © 2026 マイ取説ラボ
     study_record_summary:
       title: 今回の学習
       started_at: 開始日時
