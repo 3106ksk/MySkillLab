@@ -91,6 +91,15 @@ ja:
             - title: 続けられない日に、罪悪感が出る
               points:
                 - 継続日数を指標にするアプリは、忙しい人ほど負担になる。
+      conversion:
+        title: 学習後の気づきを自分の Tips へ
+        insight_label: 学習後の気づき
+        insight_meta_date: "12/2 21:30"
+        insight_meta_activity: 単語帳
+        went_well: 25分だと気が重いけど、15分タイマーなら机に向かえた
+        to_improve: スマホは別室に置いてから始める
+        tip_label: Tips
+        tip: 平日の夜は15分タイマーで、スマホを別室に置いて始める
       steps:
         title: 使い方は、5ステップ。
         items:

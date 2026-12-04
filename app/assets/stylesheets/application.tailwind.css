@@ -1295,6 +1295,129 @@
     background: #fff;
   }
 
+  /* #407 変換カード：気づき一覧のカードと同じ形の「学習後の気づき」→ Tips のカード */
+  .lp-convert {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+    align-items: center;
+    margin-top: var(--space-6);
+  }
+
+  .lp-convert-insight,
+  .lp-convert-tip {
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .lp-convert-insight {
+    border: 1px solid #d3cec6;
+    padding: 20px var(--space-5);
+  }
+
+  .lp-convert-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-lp-rule);
+    padding-bottom: var(--space-3);
+  }
+
+  .lp-convert-label {
+    color: var(--color-lp-green);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .lp-convert-meta {
+    display: flex;
+    gap: 10px;
+    color: var(--color-ink-600);
+    font-size: 12px;
+  }
+
+  .lp-convert-date {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .lp-convert-insights {
+    margin: 0;
+  }
+
+  .lp-convert-insights > div {
+    padding: 14px 0 12px;
+  }
+
+  .lp-convert-insights > div + div {
+    border-top: 1px solid var(--color-lp-rule);
+    padding-bottom: 0;
+  }
+
+  .lp-convert-insights dt {
+    margin-bottom: var(--space-1);
+    color: var(--color-ink-600);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .lp-convert-insights dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: auto-phrase;
+  }
+
+  .lp-convert-arrow {
+    width: 28px;
+    height: 28px;
+    justify-self: center;
+    fill: none;
+    stroke: var(--color-lp-green);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .lp-convert-tip {
+    border: 2px solid var(--color-lp-green);
+    padding: 22px var(--space-5);
+  }
+
+  .lp-convert-tip-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .lp-convert-bulb {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    color: var(--color-lp-green);
+  }
+
+  .lp-convert-tip-name {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+    word-break: auto-phrase;
+  }
+
+  @media (max-width: 767px) {
+    .lp-convert {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+
+    .lp-convert-arrow {
+      transform: rotate(90deg);
+    }
+  }
+
   /* #407 カラムの頭は地の色を付けず、深緑の太字と短い線で示す */
   .lp-panel-head {
     border-bottom: 1px solid var(--color-lp-rule);

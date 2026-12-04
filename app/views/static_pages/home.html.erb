@@ -100,6 +100,42 @@
   </div>
 </section>
 
+<section class="lp-section" aria-labelledby="conversion-title">
+  <h2 id="conversion-title" class="lp-section-title"><%= t('.conversion.title') %></h2>
+
+  <div class="lp-convert">
+    <div class="lp-convert-insight">
+      <div class="lp-convert-head">
+        <span class="lp-convert-label"><%= t('.conversion.insight_label') %></span>
+        <span class="lp-convert-meta">
+          <span class="lp-convert-date"><%= t('.conversion.insight_meta_date') %></span>
+          <span><%= t('.conversion.insight_meta_activity') %></span>
+        </span>
+      </div>
+      <dl class="lp-convert-insights">
+        <div>
+          <dt><%= t('insight_tags.went_well') %></dt>
+          <dd><%= t('.conversion.went_well') %></dd>
+        </div>
+        <div>
+          <dt><%= t('insight_tags.to_improve') %></dt>
+          <dd><%= t('.conversion.to_improve') %></dd>
+        </div>
+      </dl>
+    </div>
+
+    <svg class="lp-convert-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+
+    <div class="lp-convert-tip">
+      <p class="lp-convert-tip-label">
+        <%= render "shared/bulb_icon", css_class: "lp-convert-bulb" %>
+        <%= t('.conversion.tip_label') %>
+      </p>
+      <p class="lp-convert-tip-name"><%= t('.conversion.tip') %></p>
+    </div>
+  </div>
+</section>
+
 <section class="lp-section" aria-labelledby="steps-title">
   <h2 id="steps-title" class="lp-section-title"><%= t('.steps.title') %></h2>
 
