@@ -17,11 +17,11 @@
           activity: 学習内容
         evaluation:
           focus_option: 集中
-          challenge_option: チャレンジ
+          challenge_option: 結果
           study_record_id: 学習記録
         weekly_reflection:
-          learning_skill: 今週の学習スキル
-          learning_skill_id: 今週の学習スキル
+          learning_skill: 今週の Tips
+          learning_skill_id: 今週の Tips
           expectation: 期待する変化
           expectation_note: 期待する変化の具体的な内容
           feeling: 実感
@@ -30,10 +30,11 @@
         models:
           weekly_reflection:
             attributes:
+              # 属性名「今週の Tips」のあとに空白を入れるため、先頭の空白を残す
               learning_skill:
-                required: を選んでください
+                required: " を選んでください"
               learning_skill_id:
-                not_in_goal_settings: は、この目標で使う学習スキルから選んでください
+                not_in_goal_settings: " は、この目標で使う Tips から選んでください"
               expectation:
                 inclusion: を選んでください
               feeling:
@@ -41,7 +42,7 @@
           study_record:
             attributes:
               learning_skill_id:
-                not_in_goal_settings: は進行中の目標に使用設定してある学習スキルではありません
+                not_in_goal_settings: は進行中の目標に設定してある Tips ではありません
           evaluation:
             attributes:
               focus_option:
@@ -52,7 +53,11 @@
                 required: を選択してください
               study_record_id:
                 taken: はすでに評価済みです
+          insight:
+            attributes:
+              body:
+                too_long: "%{count}文字以内で入力してください"
           goal_skill_setting:
             attributes:
               base:
-                too_many_skills: 設定できる学習スキルは%{count}件までです
+                too_many_skills: 設定できる Tips は%{count}件までです

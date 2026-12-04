@@ -1,6 +1,9 @@
 <header class="header">
   <% if user_signed_in? %>
-    <%= link_to t(".brand"), new_study_record_path, class: "header-brand" %>
+    <%= link_to new_study_record_path, class: "header-brand" do %>
+      <%= tag.img src: "/icon.svg?v=3", alt: "", width: 32, height: 32, class: "header-brand-icon" %>
+      <%= t(".brand") %>
+    <% end %>
 
     <nav aria-label="メインメニュー">
       <ul class="header-list">
@@ -17,6 +20,12 @@
           <% end %>
         </li>
         <li>
+          <%= link_to insights_path, class: "header-link", aria: { current: nav_current("insights") } do %>
+            <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg>
+            <%= t(".nav_insights") %>
+          <% end %>
+        </li>
+        <li>
           <%= link_to learning_skills_path, class: "header-link", aria: { current: nav_current("learning_skills") } do %>
             <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg>
             <%= t(".nav_learning_skills") %>
@@ -30,12 +39,15 @@
       <%= button_to t(".logout"), destroy_user_session_path, method: :delete, class: "header-logout" %>
     </div>
   <% else %>
-    <%= link_to t(".brand"), root_path, class: "header-brand" %>
+    <%= link_to root_path, class: "header-brand" do %>
+      <%= tag.img src: "/icon.svg?v=3", alt: "", width: 32, height: 32, class: "header-brand-icon" %>
+      <%= t(".brand") %>
+    <% end %>
 
     <nav aria-label="アカウント">
       <ul class="header-list">
         <li><%= link_to t(".login"), new_user_session_path, class: "header-login" %></li>
-        <li><%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-secondary" %></li>
+        <li><%= link_to t(".sign_up"), new_user_registration_path, class: "btn #{current_page?(root_path) ? 'btn-primary' : 'btn-secondary'}" %></li>
       </ul>
     </nav>
   <% end %>

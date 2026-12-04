@@ -118,7 +118,7 @@ RSpec.describe ReviewsHelper, type: :helper do
 
         expect(helper.review_trend_items(trends, weekly_reflection)).to eq([
           {
-            label: "チャレンジ", verdict: "記録が少ないため比べていません",
+            label: "結果", verdict: "記録が少ないため比べていません",
             sentence: "「問題を解く前に制限時間を決める」を選んだ回は、前週2回、今週5回でした。どちらの週も3回以上あるときに、前週と比べます。"
           }
         ])
@@ -140,7 +140,7 @@ RSpec.describe ReviewsHelper, type: :helper do
         trends = [ { kind: :focus, status: :no_selection } ]
 
         expect(helper.review_trend_items(trends, weekly_reflection)).to eq([
-          { label: "集中", verdict: "今週はこのスキルの記録がありません", sentence: "集中の様子は、この学習スキルを選んだ回があるときに前週と比べます。" }
+          { label: "集中", verdict: "今週はこの Tips の記録がありません", sentence: "集中の様子は、この Tips を選んだ回があるときに前週と比べます。" }
         ])
       end
     end
@@ -150,7 +150,7 @@ RSpec.describe ReviewsHelper, type: :helper do
         trends = [ { kind: :challenge, status: :no_selection } ]
 
         expect(helper.review_trend_items(trends, weekly_reflection)).to eq([
-          { label: "チャレンジ", verdict: "今週はこのスキルの記録がありません", sentence: "チャレンジの様子は、この学習スキルを選んだ回があるときに前週と比べます。" }
+          { label: "結果", verdict: "今週はこの Tips の記録がありません", sentence: "結果の様子は、この Tips を選んだ回があるときに前週と比べます。" }
         ])
       end
     end
