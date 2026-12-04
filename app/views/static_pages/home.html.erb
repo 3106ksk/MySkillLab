@@ -39,9 +39,9 @@
   </symbol>
   <symbol id="lp-pc1" viewBox="0 0 120 120"><path d="M34 18h52M34 102h52"/><path d="M40 18v14q0 14 20 28q20 -14 20 -28V18"/><path d="M40 102V88q0 -14 20 -28q20 14 20 28v14"/><path d="M52 90q8 -6 16 0"/></symbol>
   <symbol id="lp-pc2" viewBox="0 0 120 120"><circle cx="52" cy="52" r="30" stroke-dasharray="6 7"/><path d="M75 75l28 28"/><path d="M44 46q0 -8 8 -8q8 0 8 7q0 5 -8 8v4M52 66h.01"/></symbol>
-  <symbol id="lp-pc3" viewBox="0 0 120 120"><rect x="14" y="40" width="82" height="42" rx="8"/><path d="M100 54h6v14h-6"/><path d="M24 50v22"/><path d="M60 100l10 -14M72 100l10 -14"/></symbol>
+  <symbol id="lp-pc3" viewBox="0 0 120 120"><path d="M28 16h48l16 16v72H28z"/><path d="M76 16v16h16"/><path d="M38 40h26M38 52h18"/><path d="M50 72q0 -9 10 -9q10 0 10 8q0 6 -10 9v5M60 96h.01"/></symbol>
   <symbol id="lp-pc4" viewBox="0 0 120 120"><path d="M16 30l34 -6 6 34 -34 6z"/><path d="M66 20l36 8 -8 34 -34 -8z"/><path d="M40 70l30 -4 4 30 -32 6z"/><path d="M26 40l14 -3M76 34l16 4M50 80l14 -2"/></symbol>
-  <symbol id="lp-pc5" viewBox="0 0 120 120"><path d="M16 32h88M16 60h88M16 88h88"/><circle cx="36" cy="32" r="8"/><circle cx="76" cy="60" r="8"/><circle cx="52" cy="88" r="8"/></symbol>
+  <symbol id="lp-pc5" viewBox="0 0 120 120"><rect x="12" y="28" width="38" height="62" rx="7"/><rect x="70" y="28" width="38" height="62" rx="7"/><path d="M22 44h18M22 54h12M80 44h18M80 54h12"/><path d="M53 66h14M62 61l5 5-5 5"/><path d="M67 80H53M58 75l-5 5 5 5"/></symbol>
   <symbol id="lp-pc6" viewBox="0 0 120 120"><rect x="16" y="26" width="88" height="76" rx="10"/><path d="M16 46h88M38 16v18M82 16v18"/><path d="M32 62l10 10M42 62l-10 10M52 62l10 10M62 62l-10 10"/><path d="M78 64h14v14H78z" stroke-dasharray="4 4"/></symbol>
 </svg>
 
@@ -75,16 +75,26 @@
   <div class="lp-two">
     <% %i[learner service].each do |group| %>
       <div class="lp-panel lp-panel-<%= group %>">
-        <span class="lp-label"><%= t(".problems.#{group}.label") %></span>
-        <% t(".problems.#{group}.items").each_with_index do |item, index| %>
-          <div class="lp-item">
-            <svg class="lp-flow-icon lp-item-icon" viewBox="0 0 120 120" aria-hidden="true"><use href="#lp-pc<%= (group == :learner ? 0 : 3) + index + 1 %>"/></svg>
-            <div>
-              <h3 class="lp-card-title"><%= item[:title] %></h3>
-              <p class="lp-card-body"><%= item[:body] %></p>
+        <div class="lp-panel-head">
+          <h3 class="lp-panel-title"><%= t(".problems.#{group}.label") %></h3>
+        </div>
+        <div class="lp-panel-body">
+          <% t(".problems.#{group}.items").each_with_index do |item, index| %>
+            <div class="lp-item">
+              <span class="lp-item-icon-box" aria-hidden="true">
+                <svg class="lp-item-icon" viewBox="0 0 120 120"><use href="#lp-pc<%= (group == :learner ? 0 : 3) + index + 1 %>"/></svg>
+              </span>
+              <div>
+                <h4 class="lp-card-title"><%= item[:title] %></h4>
+                <ul class="lp-item-points">
+                  <% item[:points].each do |point| %>
+                    <li><%= point %></li>
+                  <% end %>
+                </ul>
+              </div>
             </div>
-          </div>
-        <% end %>
+          <% end %>
+        </div>
       </div>
     <% end %>
   </div>

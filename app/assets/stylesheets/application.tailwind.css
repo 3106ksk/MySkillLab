@@ -1246,27 +1246,30 @@
     padding: var(--space-7) var(--page-pad-mobile);
   }
 
+  /* #407 節の見出しは、ヒーローのカードの名前と同じ深緑の太字（大きさではなく色と太さで強くする） */
   .lp-section-title {
+    color: var(--color-lp-green);
     font-family: "Noto Sans JP", var(--font-sans);
-    font-size: clamp(20px, 2.4vw, 28px);
-    font-weight: 700;
-    line-height: 1.5;
+    font-size: clamp(26px, 7.6vw, 42px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
     text-align: center;
     text-wrap: balance;
     word-break: auto-phrase;
   }
 
+  /* #407 札はヒーローの札と同じ、深緑の枠線（塗らない） */
   .lp-label {
     display: inline-flex;
     align-items: center;
-    min-height: 26px;
+    min-height: 30px;
+    border: 1px solid var(--color-lp-green);
     border-radius: 999px;
-    background: var(--color-ink-900);
-    padding-inline: 12px;
-    color: var(--color-paper-lp);
-    font-size: 12px;
+    padding-inline: 14px;
+    color: var(--color-lp-green);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.04em;
   }
 
   .lp-card-grid {
@@ -1286,34 +1289,106 @@
   }
 
   .lp-panel {
+    overflow: hidden;
     border: 1px solid #d3cec6;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #fff;
-    padding: var(--space-5) 28px var(--space-2);
   }
 
-  .lp-panel .lp-label {
-    margin-bottom: var(--space-1);
+  /* #407 カラムの頭は地の色を付けず、深緑の太字と短い線で示す */
+  .lp-panel-head {
+    border-bottom: 1px solid var(--color-lp-rule);
+    padding: 24px 28px 14px;
+    text-align: center;
+  }
+
+  .lp-panel-title {
+    color: var(--color-lp-green);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  .lp-panel-title::after {
+    display: block;
+    width: 32px;
+    height: 3px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--color-lp-green);
+    content: "";
+  }
+
+  .lp-panel-body {
+    padding: 4px 28px 12px;
   }
 
   .lp-item {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
     gap: var(--space-4);
-    border-top: var(--border-hair);
-    padding-block: 20px;
+    border-top: 1px solid var(--color-lp-rule);
+    padding-block: 22px;
   }
 
   .lp-item:first-of-type {
     border-top: 0;
   }
 
-  .lp-item-icon {
-    margin: 0;
+  .lp-item-icon-box {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-lp-rule);
+    border-radius: 12px;
+    background: var(--color-lp-warm);
   }
 
-  .lp-panel-service .lp-item-icon {
+  .lp-item-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    color: var(--color-lp-green);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* #407 課題の本文は、1文を1行の箇条書きにする */
+  .lp-item-points {
+    margin: var(--space-2) 0 0;
+    padding: 0;
     color: var(--color-ink-600);
+    font-size: 14px;
+    line-height: 1.75;
+    list-style: none;
+    word-break: auto-phrase;
+  }
+
+  .lp-item-points li {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .lp-item-points li + li {
+    margin-top: 6px;
+  }
+
+  .lp-item-points li::before {
+    width: 5px;
+    height: 5px;
+    flex: none;
+    margin-top: 10px;
+    border-radius: 50%;
+    background: var(--color-lp-green);
+    content: "";
   }
 
   .lp-card,
@@ -1495,6 +1570,35 @@
     .lp-card-grid,
     .lp-two {
       grid-template-columns: 1fr;
+    }
+
+    .lp-panel-head {
+      padding: 18px 18px 14px;
+    }
+
+    .lp-panel-title {
+      font-size: 19px;
+    }
+
+    .lp-panel-body {
+      padding: 4px 18px 8px;
+    }
+
+    .lp-item {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 18px;
+    }
+
+    .lp-item-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .lp-item-icon {
+      width: 24px;
+      height: 24px;
     }
 
     .lp-flow::before {
