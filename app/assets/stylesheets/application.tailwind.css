@@ -7,6 +7,10 @@
   /* Paper */
   --color-paper: #f4faf3;
   --color-paper-lp: #faf9f5;
+  /* #407 LP：ヒーローと締めの地・飾りの深緑・淡い緑の罫線 */
+  --color-lp-warm: #f3f1ea;
+  --color-lp-green: #184735;
+  --color-lp-rule: #dfe7dd;
   --color-paper-line: rgba(38, 36, 31, 0.12);
   --color-paper-line-strong: rgba(38, 36, 31, 0.26);
   --color-line-control: rgba(38, 36, 31, 0.52);
@@ -997,43 +1001,209 @@
 
   .lp-hero,
   .lp-closing {
-    background: #edf7ee;
+    background: var(--color-lp-warm);
   }
 
+  /* #407 ヒーロー：左に札と見出し、右にアイコンと 01〜03 のカード（後ろに深緑のカードを傾けて重ねる） */
   .lp-hero {
-    display: grid;
-    place-items: center;
-    padding: var(--space-8) var(--page-pad-mobile) var(--space-7);
-    text-align: center;
+    padding: var(--space-8) var(--page-pad-pc);
   }
 
   .lp-hero-inner {
-    max-width: 860px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 580px;
+    gap: 56px;
+    align-items: center;
+    max-width: 1280px;
+    margin-inline: auto;
   }
 
-  .lp-brand {
-    font-size: 22px;
-    font-weight: 900;
-    line-height: 1.25;
+  .lp-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    container-type: inline-size;
   }
 
-  .lp-headline {
-    margin-top: var(--space-4);
-    font-family: "Noto Sans JP", var(--font-sans);
-    font-size: clamp(24px, 3.6vw, 38px);
+  .lp-hero-tag {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    border: 1px solid var(--color-lp-green);
+    border-radius: 999px;
+    padding: 0 14px;
+    color: var(--color-lp-green);
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+  }
+
+  /* 見出しは「、」のあとの <br> で2行。2行目（約15字）が列の幅に収まるよう、列の幅から文字の大きさを決める */
+  .lp-headline {
+    font-family: "Noto Sans JP", var(--font-sans);
+    font-size: clamp(22px, 6.6cqi, 42px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
     text-wrap: balance;
     word-break: auto-phrase;
   }
 
-  .lp-lead {
-    max-width: 640px;
-    margin: var(--space-4) auto 0;
+  .lp-hero-visual {
+    position: relative;
+    padding: 30px 36px 30px 14px;
+  }
+
+  .lp-hero-visual::before {
+    position: absolute;
+    inset: 30px 16px 30px 34px;
+    border-radius: 14px;
+    background: var(--color-lp-green);
+    content: "";
+    transform: rotate(-5deg);
+  }
+
+  .lp-hero-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border: 1px solid #d3cec6;
+    border-radius: 14px;
+    background: #fff;
+    padding: 30px 32px;
+  }
+
+  .lp-hero-icon {
+    width: 180px;
+    height: 180px;
+    flex: none;
+  }
+
+  .lp-hero-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lp-hero-name {
+    color: var(--color-lp-green);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+
+  .lp-hero-category {
+    margin: 4px 0 16px;
     color: var(--color-ink-600);
-    line-height: 1.9;
-    word-break: auto-phrase;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .lp-hero-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lp-hero-steps li {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid var(--color-lp-rule);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .lp-hero-steps::after {
+    display: block;
+    height: 18px;
+    border-top: 1px solid var(--color-lp-rule);
+    content: "";
+  }
+
+  .lp-hero-step-num {
+    color: var(--color-ink-600);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1199px) {
+    .lp-hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .lp-hero-visual {
+      width: 100%;
+      max-width: 580px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .lp-hero {
+      padding: 40px var(--space-4) 48px;
+    }
+
+    .lp-hero-copy {
+      gap: var(--space-4);
+    }
+
+    .lp-hero-tag {
+      min-height: 28px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .lp-headline {
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    .lp-hero-visual {
+      padding: 14px 12px 14px 2px;
+    }
+
+    .lp-hero-visual::before {
+      inset: 14px 0 14px 14px;
+      border-radius: 12px;
+      transform: rotate(-4deg);
+    }
+
+    .lp-hero-card {
+      gap: 14px;
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+
+    .lp-hero-icon {
+      width: 104px;
+      height: 104px;
+    }
+
+    .lp-hero-name {
+      font-size: 19px;
+    }
+
+    .lp-hero-category {
+      margin: 2px 0 10px;
+      font-size: 11px;
+    }
+
+    .lp-hero-steps li {
+      min-height: 38px;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .lp-hero-steps::after {
+      height: 12px;
+    }
+
+    .lp-hero-step-num {
+      font-size: 11px;
+    }
   }
 
   .lp-cta-row {
@@ -1050,26 +1220,17 @@
   }
 
   .lp-cta-note {
-    margin: var(--space-2) auto 0;
+    margin: var(--space-3) auto 0;
     color: var(--color-ink-600);
-    font-size: 13px;
-  }
-
-  .lp-btn-secondary {
-    border: 1px solid var(--color-line-control);
-    background: transparent;
-    color: var(--color-ink-900);
-  }
-
-  .lp-btn-secondary:hover {
-    background: rgba(38, 36, 31, 0.06);
-    color: var(--color-ink-900);
+    font-size: 14px;
   }
 
   .lp-consent {
-    margin-top: var(--space-4);
+    max-width: 560px;
+    margin: var(--space-2) auto 0;
     color: var(--color-ink-600);
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.8;
   }
 
   .lp-consent a,
@@ -1320,12 +1481,12 @@
   }
 
   .lp-closing-title {
-    max-width: 640px;
+    max-width: 720px;
     margin-inline: auto;
     font-family: "Noto Sans JP", var(--font-sans);
-    font-size: clamp(18px, 2.2vw, 24px);
+    font-size: clamp(21px, 2.4vw, 28px);
     font-weight: 700;
-    line-height: 1.6;
+    line-height: 1.5;
     text-wrap: balance;
     word-break: auto-phrase;
   }

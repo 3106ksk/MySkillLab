@@ -47,25 +47,25 @@
 
 <section class="lp-hero" aria-labelledby="hero-title">
   <div class="lp-hero-inner">
-    <p class="lp-brand"><%= t('.brand') %></p>
-
-    <h1 id="hero-title" class="lp-headline"><%= t('.headline') %></h1>
-
-    <p class="lp-lead"><%= t('.lead') %></p>
-
-    <div class="lp-cta-row">
-      <%= link_to t('.cta_primary'), new_user_registration_path,
-            class: "btn btn-primary", aria: { describedby: "lp-hero-cta-note" } %>
-      <%= link_to t('.cta_login'), new_user_session_path, class: "btn lp-btn-secondary" %>
+    <div class="lp-hero-copy">
+      <p class="lp-hero-tag"><%= t('.category') %>｜<%= t('.brand') %></p>
+      <h1 id="hero-title" class="lp-headline"><%= safe_join(t('.headline').split(/(?<=、)/, 2), tag.br) %></h1>
     </div>
 
-    <p id="lp-hero-cta-note" class="lp-cta-note"><%= t('.cta_note') %></p>
-
-    <p class="lp-consent">
-      <%= t('.consent_html',
-            terms: link_to(t('shared.footer.terms'), terms_path),
-            privacy: link_to(t('shared.footer.privacy'), privacy_path)) %>
-    </p>
+    <div class="lp-hero-visual">
+      <div class="lp-hero-card">
+        <%= tag.img src: "/icon.svg?v=3", alt: "", width: 180, height: 180, class: "lp-hero-icon" %>
+        <div class="lp-hero-card-body">
+          <p class="lp-hero-name"><%= t('.brand') %></p>
+          <p class="lp-hero-category"><%= t('.category') %></p>
+          <ol class="lp-hero-steps">
+            <% t('.hero_card.items').each_with_index do |item, index| %>
+              <li><span class="lp-hero-step-num"><%= format("%02d", index + 1) %></span><%= item %></li>
+            <% end %>
+          </ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -140,4 +140,10 @@
   </div>
 
   <p id="lp-closing-cta-note" class="lp-cta-note"><%= t('.cta_note') %></p>
+
+  <p class="lp-consent">
+    <%= t('.consent_html',
+          terms: link_to(t('shared.footer.terms'), terms_path),
+          privacy: link_to(t('shared.footer.privacy'), privacy_path)) %>
+  </p>
 </section>

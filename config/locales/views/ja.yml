@@ -52,11 +52,15 @@ ja:
     to_improve: 次への改善点
   static_pages:
     home:
-      brand: MySkillLab
-      headline: 毎日の学習の工夫を、見つけて、試して、残す。
-      lead: 成果がすぐに出なくても、日々の工夫は積み重なっています。試したやり方と、うまくいったやり方を残して、自分に合う学び方を育てます。
-      cta_primary: 学習の工夫を試してみる
-      cta_login: ログイン
+      brand: マイ取説ラボ
+      category: 学習の振り返りアプリ
+      headline: 日々の小さな気づきが、あなた専用の学習 Tips になる。
+      hero_card:
+        items:
+          - 気づきを書く
+          - Tips を作る
+          - 週末に振り返る
+      cta_primary: 無料で始める
       cta_note: まずは無料でアカウントを作成します。
       consent_html: 登録すると、%{terms}と%{privacy}に同意したものとみなされます。
       problems:
