@@ -260,7 +260,7 @@ RSpec.describe "Weekly reflections", type: :request do
 
         expect(response).to have_http_status(:ok)
         document = response.parsed_body
-        expect(document.at_css("a[href='#{goal_skill_settings_path(goal)}']")&.text).to eq("この目標で使う学習スキルを選ぶ →")
+        expect(document.at_css("a[href='#{goal_skill_settings_path(goal)}']")&.text).to eq("この目標で使う Tips を選ぶ →")
         expect(document.at_css("input[type='submit'][disabled]")).to be_present
       end
     end
@@ -319,7 +319,7 @@ RSpec.describe "Weekly reflections", type: :request do
         expect(skill_fieldset).to be_present
         errors = skill_fieldset.css(".group-error")
         expect(errors.size).to eq(1)
-        expect(errors.first.text.strip).to eq("今週の学習スキルを選んでください")
+        expect(errors.first.text.strip).to eq("今週の Tips を選んでください")
       end
     end
 
