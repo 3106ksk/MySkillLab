@@ -1514,8 +1514,7 @@
     content: "";
   }
 
-  .lp-card,
-  .lp-flow-card {
+  .lp-card {
     border: 1px solid #d3cec6;
     border-radius: 12px;
     background: #fff;
@@ -1530,80 +1529,220 @@
     word-break: auto-phrase;
   }
 
-  .lp-card-body {
-    margin-top: var(--space-2);
+  /* #407 使い方：「はじめに」のカードと、くり返す STEP 01〜03（間に矢印、STEP 03 から STEP 01 へ戻る線） */
+  .lp-section-lead {
+    margin: var(--space-2) auto 0;
     color: var(--color-ink-600);
-    font-size: 14px;
-    line-height: 1.85;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+    word-break: auto-phrase;
   }
 
-  /* ⑤ 使い方：ジグザグのフロー。行の高さを固定し、中央の曲線は背景のタイルで描く */
-  .lp-flow {
-    --lp-row: 230px;
+  .lp-steps-intro,
+  .lp-step {
+    border: 1px solid #d3cec6;
+    border-radius: 14px;
+    background: #fff;
+    padding: 22px 22px 12px;
+  }
+
+  .lp-steps-intro {
+    margin-top: var(--space-6);
+    padding-inline: 28px;
+  }
+
+  .lp-steps-head {
+    text-align: center;
+  }
+
+  .lp-steps-title {
+    margin: 10px 0 14px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .lp-step-label {
+    display: block;
+    color: var(--color-lp-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .lp-step-num {
+    display: block;
+    color: var(--color-lp-green);
+    font-family: var(--font-mono);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .lp-steps-points {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-lp-rule);
+    list-style: none;
+  }
+
+  .lp-steps-points li {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: auto-phrase;
+  }
+
+  .lp-steps-points li + li {
+    border-top: 1px solid var(--color-lp-rule);
+  }
+
+  .lp-steps-points li::before {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    margin-top: 10px;
+    border-radius: 50%;
+    background: var(--color-lp-green);
+    content: "";
+  }
+
+  /* 「はじめに」のリストは、見出しと同じく各行を中央に揃える */
+  .lp-steps-intro .lp-steps-points li {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lp-steps-note {
+    display: block;
+    color: var(--color-ink-600);
+    font-size: 13px;
+  }
+
+  .lp-steps {
     position: relative;
+    margin-top: 28px;
+  }
+
+  .lp-steps-list {
     display: grid;
-    width: min(100%, 920px);
-    margin: var(--space-6) auto 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .lp-flow::before {
-    content: "";
-    position: absolute;
-    top: calc(var(--lp-row) / 2);
-    bottom: calc(var(--lp-row) / 2);
-    left: 50%;
-    width: 80px;
-    transform: translateX(-50%);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='230' viewBox='0 0 80 230'%3E%3Cpath d='M40 0V30C72 90 8 140 40 200V230' fill='none' stroke='%23b9b3a8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y center top / 80px 230px;
-  }
-
-  .lp-flow-row {
+  .lp-step {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-    column-gap: var(--space-5);
-    align-items: center;
-    height: var(--lp-row);
   }
 
-  .lp-flow-card {
-    grid-row: 1;
-    grid-column: 1;
-    min-height: 150px;
+  /* STEP の間の矢印（PC は右向き） */
+  .lp-step:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    width: 24px;
+    height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23184735' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    content: "";
+    transform: translate(50%, -50%);
   }
 
-  .lp-flow-row:nth-child(even) .lp-flow-card {
-    grid-column: 3;
-  }
-
-  .lp-flow-node {
-    grid-row: 1;
-    grid-column: 2;
-    display: inline-flex;
-    width: 44px;
+  /* STEP 03 の下から STEP 01 の下へ戻る U 字の線（PC） */
+  .lp-steps-loop {
+    position: relative;
     height: 44px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: var(--color-ink-900);
-    color: var(--color-paper-lp);
-    font-size: 18px;
+    margin: 0 calc((100% - 64px) / 6);
+    border: 2px solid var(--color-lp-green);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    text-align: center;
+  }
+
+  .lp-steps-loop::before {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23184735' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l5-6 5 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    content: "";
+    transform: translate(-6px, -4px);
+  }
+
+  .lp-steps-loop span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    background: var(--color-paper-lp);
+    padding: 0 12px;
+    color: var(--color-lp-green);
+    font-size: 13px;
     font-weight: 700;
+    transform: translate(-50%, 50%);
+    white-space: nowrap;
   }
 
-  .lp-flow-icon {
-    display: block;
-    width: 44px;
-    height: 44px;
-    margin-bottom: var(--space-3);
-    color: var(--color-ink-900);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  @media (max-width: 767px) {
+    .lp-steps-intro {
+      padding-inline: 20px;
+    }
+
+    .lp-steps {
+      padding-left: 30px;
+    }
+
+    .lp-steps-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    /* STEP の間の矢印（スマホは下向き） */
+    .lp-step:not(:last-child)::after {
+      top: auto;
+      right: auto;
+      bottom: -18px;
+      left: 50%;
+      transform: translate(-50%, 50%) rotate(90deg);
+    }
+
+    /* STEP 03 から STEP 01 へ、左の端に沿って上へ戻る線 */
+    .lp-steps-loop {
+      position: absolute;
+      top: 70px;
+      bottom: 70px;
+      left: 4px;
+      width: 18px;
+      height: auto;
+      margin: 0;
+      border: 2px solid var(--color-lp-green);
+      border-right: 0;
+      border-radius: 12px 0 0 12px;
+    }
+
+    .lp-steps-loop::before {
+      top: -2px;
+      left: auto;
+      right: -10px;
+      transform: translate(0, -6px) rotate(90deg);
+    }
+
+    .lp-steps-loop span {
+      top: 50%;
+      bottom: auto;
+      left: -2px;
+      padding: 8px 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      transform: translate(-50%, -50%);
+      writing-mode: vertical-rl;
+    }
   }
 
   .lp-feature-body {
@@ -1722,32 +1861,6 @@
     .lp-item-icon {
       width: 24px;
       height: 24px;
-    }
-
-    .lp-flow::before {
-      display: none;
-    }
-
-    .lp-flow-row {
-      grid-template-columns: 44px minmax(0, 1fr);
-      height: auto;
-      margin-bottom: var(--space-4);
-      align-items: start;
-    }
-
-    .lp-flow-node,
-    .lp-flow-row:nth-child(even) .lp-flow-card,
-    .lp-flow-card {
-      grid-row: 1;
-    }
-
-    .lp-flow-node {
-      grid-column: 1;
-    }
-
-    .lp-flow-card,
-    .lp-flow-row:nth-child(even) .lp-flow-card {
-      grid-column: 2;
     }
   }
 
