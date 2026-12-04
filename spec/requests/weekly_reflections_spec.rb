@@ -260,7 +260,7 @@ RSpec.describe "Weekly reflections", type: :request do
 
         expect(response).to have_http_status(:ok)
         document = response.parsed_body
-        expect(document.at_css("a[href='#{goal_skill_settings_path(goal)}']")&.text).to eq("この目標で使う学習スキルを選ぶ →")
+        expect(document.at_css("a[href='#{goal_skill_settings_path(goal)}']")&.text).to eq("この目標で使う Tips を選ぶ →")
         expect(document.at_css("input[type='submit'][disabled]")).to be_present
       end
     end

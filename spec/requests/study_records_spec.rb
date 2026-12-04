@@ -116,7 +116,7 @@ RSpec.describe "StudyRecords", type: :request do
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
             assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
-            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
+            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "Tips を確かめる →"
           end
         end
 
@@ -138,7 +138,7 @@ RSpec.describe "StudyRecords", type: :request do
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
             assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
-            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
+            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "Tips を確かめる →"
           end
         end
 
@@ -159,7 +159,7 @@ RSpec.describe "StudyRecords", type: :request do
           expect(response).to have_http_status(:unprocessable_content)
           assert_select ".page-wide > .error-banner.study-start-error[role='alert']", count: 1 do
             assert_select "p", text: "選んだ Tips が見つかりません。もう一度選び直してください。"
-            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "学習スキルを確かめる →"
+            assert_select "a[href='#{goal_skill_settings_path(goal)}'][data-turbo-frame='_top']", text: "Tips を確かめる →"
           end
         end
       end
